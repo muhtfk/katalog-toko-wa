@@ -3,20 +3,15 @@
    PENGATURAN TOKO & DATA PRODUK — cukup ubah berkas ini.
    ========================================================= */
 window.TOKO = {
-  nama: (window.TEMA && TEMA.nama) || 'Rupa Lokal', // nama toko diambil dari tema.js
-  slogan: 'Barang harian buatan perajin lokal',
+  nama: (window.TEMA && TEMA.nama) || 'Aren Coffee', // nama toko diambil dari tema.js
+  slogan: 'Membuat hari-hari mu bersemangat',
   // Nomor WhatsApp format internasional tanpa + dan tanpa spasi (62 = Indonesia)
-  wa: '6281200001234',
+  wa: '6281297722245',
   mataUang: 'Rp',
-  // Ongkir sederhana per kota (Rupiah). "Ambil di toko" = 0.
+  // Ongkir murah (Rupiah). "Ambil di toko" = 0.
   ongkir: [
     { kota: 'Ambil di toko', biaya: 0 },
-    { kota: 'Bandung', biaya: 10000 },
-    { kota: 'Cimahi', biaya: 12000 },
-    { kota: 'Jakarta', biaya: 18000 },
-    { kota: 'Bogor', biaya: 18000 },
-    { kota: 'Surabaya', biaya: 25000 },
-    { kota: 'Yogyakarta', biaya: 22000 },
+    { kota: 'Bekasi', biaya: 20000 },
     { kota: 'Kota lain (cek ongkir via chat)', biaya: 0, tanya: true }
   ],
   gratisOngkirMin: 300000, // belanja >= angka ini gratis ongkir (0 = nonaktif)
