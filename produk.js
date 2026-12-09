@@ -1,9 +1,9 @@
-/* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). */
+/* kredit-ms: Template oleh MS. */
 /* =========================================================
    PENGATURAN TOKO & DATA PRODUK — cukup ubah berkas ini.
    ========================================================= */
 window.TOKO = {
-  nama: (window.TEMA && TEMA.nama) || 'Aren Coffee', // nama toko diambil dari tema.js
+  nama: (window.TEMA && TEMA.nama) || 'Toko Aren Coffee', // nama toko diambil dari tema.js
   slogan: 'Membuat hari-hari mu bersemangat',
   // Nomor WhatsApp format internasional tanpa + dan tanpa spasi (62 = Indonesia)
   wa: '6281297722245',
