@@ -27,7 +27,7 @@ window.TOKO = {
 /* Gambar: isi dengan URL foto (mis. "img/kaos-1.jpg") ATAU objek ilustrasi
    { bentuk: 'kaos'|'tote'|'mug'|'topi'|'botol'|'buku'|'lilin'|'tas'|'tatakan', warna: '#hex', aksen: '#hex' }. */
 window.PRODUK = [
-  { 'img/kopi.jpg'}
+  { "img/kopi.jpg"}
  /*{  
     id: 'kaos-katun', nama: 'Kaos Katun Combed 30s', kategori: 'Pakaian', harga: 89000, hargaCoret: 109000, label: 'Terlaris', stok: 40,
     deskripsi: 'Kaos katun combed 30s yang adem dan tidak menerawang. Jahitan rantai di bahu, sablon plastisol tahan cuci.',
