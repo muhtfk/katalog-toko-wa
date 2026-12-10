@@ -27,12 +27,14 @@ window.TOKO = {
 /* Gambar: isi dengan URL foto (mis. "img/kaos-1.jpg") ATAU objek ilustrasi
    { bentuk: 'kaos'|'tote'|'mug'|'topi'|'botol'|'buku'|'lilin'|'tas'|'tatakan', warna: '#hex', aksen: '#hex' }. */
 window.PRODUK = [
-  {
+  { "img/kopi.jpg"
+  }
+ /*{  
     id: 'kaos-katun', nama: 'Kaos Katun Combed 30s', kategori: 'Pakaian', harga: 89000, hargaCoret: 109000, label: 'Terlaris', stok: 40,
     deskripsi: 'Kaos katun combed 30s yang adem dan tidak menerawang. Jahitan rantai di bahu, sablon plastisol tahan cuci.',
     varian: [{ nama: 'Ukuran', opsi: ['S', 'M', 'L', 'XL'], tambah: { XL: 10000 } }, { nama: 'Warna', opsi: ['Hitam', 'Krem', 'Hijau'] }],
     gambar: [{ bentuk: 'kaos', warna: '#2b2b2b', aksen: '#e7c9a0' }, { bentuk: 'kaos', warna: '#e9dcc4', aksen: '#b4532a' }, { bentuk: 'kaos', warna: '#3f5b45', aksen: '#f2e8d5' }]
-  },
+  }*/,
   {
     id: 'tote-kanvas', nama: 'Tote Bag Kanvas Tebal', kategori: 'Tas', harga: 65000, stok: 25,
     deskripsi: 'Kanvas 12 oz dengan saku dalam dan resleting. Muat laptop 14 inci, tali panjang nyaman dibahu.',
