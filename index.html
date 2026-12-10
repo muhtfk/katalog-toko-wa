@@ -2,6 +2,11 @@
 <!-- kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). -->
 <html lang="id" data-mode="terang">
 <head>
+<script>
+function tampilErr(t){var d=document.createElement('pre');d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:12px;background:#b91c1c;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;max-height:50vh;overflow:auto';d.textContent=t;(document.body||document.documentElement).appendChild(d);}
+window.addEventListener('error',function(e){tampilErr('ERROR: '+(e.message||'gagal memuat')+'\n'+(e.filename||(e.target&&(e.target.src||e.target.href))||'')+' baris '+(e.lineno||'-'));},true);
+window.addEventListener('unhandledrejection',function(e){tampilErr('PROMISE: '+(e.reason&&e.reason.message||e.reason));});
+</script>
 <script src="tema.js"></script>
 <script>
 /* Mode sebelum render (tanpa kedip): pilihan pengguna (tombol bulan) > TEMA.mode > sistem. */
