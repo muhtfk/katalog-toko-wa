@@ -27,5 +27,4 @@ window.TOKO = {
 /* Gambar: isi dengan URL foto (mis. "img/kaos-1.jpg") ATAU objek ilustrasi
    { bentuk: 'kaos'|'tote'|'mug'|'topi'|'botol'|'buku'|'lilin'|'tas'|'tatakan', warna: '#hex', aksen: '#hex' }. */
 window.PRODUK = [
-  { 'img/kopi.jpg'}
- ];
+  { "img/kopi.jpg"}, ];
