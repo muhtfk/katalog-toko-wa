@@ -1,107 +1,389 @@
 <!doctype html>
-<!-- kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). -->
 <html lang="id" data-mode="terang">
 <head>
-<script>
-(function(){
-  var box;
-  function tulis(t){
-    if(!box){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:12px;background:#b91c1c;color:#fff;font:12px/1.4 monospace;white-space:pre-wrap;max-height:60vh;overflow:auto';(document.body||document.documentElement).appendChild(box);}
-    box.textContent+=t+'\n\n';
-  }
-  window.addEventListener('error',function(e){
-    var el=e.target;
-    if(el&&el!==window&&(el.src||el.href)){tulis('GAGAL MEMUAT: '+(el.src||el.href));}
-    else{tulis('ERROR: '+e.message+'\n'+e.filename+' baris '+e.lineno+':'+e.colno);}
-  },true);
-  window.addEventListener('load',function(){tulis('Cek: TOKO='+typeof window.TOKO+', PRODUK='+typeof window.PRODUK+', TEMA='+typeof window.TEMA);});
-})();
-</script>
-<script src="tema.js"></script>
-<script>
-/* Mode sebelum render (tanpa kedip): pilihan pengguna (tombol bulan) > TEMA.mode > sistem. */
-(function () {
-  var m = (window.TEMA && TEMA.mode) || 'auto';
-  try { var t = localStorage.getItem('katalog-tema'); if (t === 'gelap' || t === 'terang') m = t; } catch (e) {}
-  if (m === 'auto') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'gelap' : 'terang';
-  document.documentElement.setAttribute('data-mode', m);
-})();
-</script>
-<link rel="stylesheet" href="tema.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Katalog Toko</title>
-<meta name="description" content="Katalog produk, pesan langsung lewat WhatsApp.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231b1d1a'/%3E%3Cpath d='M9 12h14l-1.5 11h-11z' fill='%23f6f1e7'/%3E%3Cpath d='M12 12a4 4 0 0 1 8 0' stroke='%23f6f1e7' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<title>Toko Aren Coffee</title>
+<meta name="description" content="Biji kopi sangrai kecil, pesan langsung lewat WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231f3a30'/%3E%3Cpath d='M9 12h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM21 13h2a2.5 2.5 0 0 1 0 5h-2' stroke='%23e8eeeb' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="fontTema" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<script>
+(function(){var m='terang';try{var t=localStorage.getItem('kopi-mode');if(t==='gelap'||t==='terang')m=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)m='gelap';}catch(e){}document.documentElement.setAttribute('data-mode',m);})();
+</script>
+<style>
+:root{--bg:#e8eeeb;--card:#f6f8f6;--ink:#22170f;--mute:#5a6762;--line:#cbd6d0;--main:#1f3a30;--main-ink:#fff;--acc:#b3262e;--tint:#d5e0da;--roast:#7a4a2b;--wa:#177a41;--r:20px;--head:"Bricolage Grotesque",system-ui,sans-serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[data-mode=gelap]{--bg:#101713;--card:#18221d;--ink:#ecf0ed;--mute:#9db0a6;--line:#2a3932;--main:#d4e6dc;--main-ink:#13201a;--acc:#ef6a72;--tint:#223029;--roast:#c58b57;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wadah{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.kepala{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.kepala .wadah{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+.merek{display:flex;align-items:center;gap:12px;font:700 19px var(--head);letter-spacing:-.02em;text-decoration:none;color:inherit}
+.merek span{width:40px;height:40px;border-radius:50%;background:var(--main);color:var(--main-ink);display:grid;place-items:center}
+.aksi{display:flex;gap:8px}
+.ikon{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.keranjang{display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--main);color:var(--main-ink);font-weight:700}
+.keranjang b{min-width:24px;height:24px;border-radius:12px;background:var(--acc);color:#fff;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.pembuka{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding:56px 0 44px}
+h1{font:800 clamp(38px,6vw,76px)/.98 var(--head);letter-spacing:-.04em;margin:0 0 18px}
+.pembuka p{max-width:46ch;color:var(--mute);font-size:18px;margin:0}
+.pilih h2{font:700 20px var(--head);margin:0 0 12px;letter-spacing:-.01em}
+.spektrum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.spektrum button{min-height:88px;border:2px solid transparent;border-radius:var(--r);text-align:left;padding:14px;color:#fff;font:700 18px var(--head);display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.spektrum small{font:500 12.5px var(--sans);opacity:.9}
+.spektrum button:nth-child(1){background:#b98b52;color:#1d1209}
+.spektrum button:nth-child(2){background:#7a4a2b}
+.spektrum button:nth-child(3){background:#2e1b11}
+.spektrum button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.alat{display:flex;gap:10px;margin-bottom:10px}
+.alat input,.alat select,.form input,.form select,.form textarea{min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);width:100%}
+.alat select{width:auto}
+.kat{display:flex;gap:8px;overflow-x:auto;padding:8px 0 22px;scrollbar-width:none}
+.kat button{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;white-space:nowrap}
+.kat button[aria-pressed=true]{background:var(--main);color:var(--main-ink);border-color:var(--main)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 18px;padding-bottom:72px}
+.kartu{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px}
+.foto{position:relative;aspect-ratio:4/5;border-radius:var(--r);background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.foto svg{width:78%;height:auto;stroke:none;transition:transform .35s}
+.foto img{width:100%;height:100%;object-fit:cover}
+.kartu:hover .foto svg{transform:translateY(-6px) rotate(-3deg)}
+.label{position:absolute;top:12px;left:12px;background:var(--card);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.label.habis{background:var(--ink);color:var(--bg)}
+.skala{display:inline-flex;gap:3px;vertical-align:middle}
+.skala i{width:14px;height:5px;border-radius:3px;background:var(--line)}
+.skala i.on{background:var(--roast)}
+.kartu h3{font:700 18px/1.2 var(--head);margin:2px 0;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:13.5px}
+.harga{font-weight:700}
+.harga s{color:var(--mute);font-weight:400;font-size:14px;margin-left:6px}
+.kosong{grid-column:1/-1;text-align:center;color:var(--mute);padding:56px 0}
+.kosong b{display:block;color:var(--ink)}
+.kaki{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--mute);font-size:14px}
+.modal{border:0;padding:0;border-radius:26px;width:min(900px,calc(100% - 20px));max-height:calc(100% - 20px);background:var(--card);color:var(--ink)}
+.modal::backdrop{background:rgba(8,14,11,.55)}
+.detail{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.detail .foto{border-radius:20px;margin:14px;aspect-ratio:1}
+.info{padding:30px 28px 26px 8px;display:flex;flex-direction:column;gap:14px}
+.info h2{font:800 30px/1.05 var(--head);letter-spacing:-.03em;margin:0}
+.info p{margin:0;color:var(--mute)}
+.tutup{position:absolute;top:14px;right:14px;z-index:2}
+.varian b{display:block;font-size:14px;margin-bottom:8px}
+.opsi{display:flex;flex-wrap:wrap;gap:8px}
+.opsi button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
+.opsi button[aria-pressed=true]{background:var(--main);color:var(--main-ink);border-color:var(--main)}
+.beli{display:flex;gap:10px;margin-top:auto}
+.jumlah{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px}
+.jumlah button{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:18px;font-weight:700}
+.jumlah span{min-width:26px;text-align:center;font-weight:700}
+.tombol{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--main);color:var(--main-ink);font-weight:700;padding:12px 20px}
+.tombol:disabled,.wa:disabled{opacity:.4;cursor:not-allowed}
+.tirai{position:fixed;inset:0;background:rgba(8,14,11,.5);z-index:40}
+.laci{position:fixed;top:10px;right:10px;bottom:10px;width:min(440px,calc(100% - 20px));background:var(--card);border-radius:26px;z-index:41;transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .4s,visibility .4s}
+.laci.buka{transform:none;visibility:visible}
+.form{display:flex;flex-direction:column;height:100%}
+.laci-kepala{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 8px}
+.laci-kepala h2{font:800 24px var(--head);margin:0;letter-spacing:-.02em}
+.laci-isi{flex:1;overflow:auto;padding:0 20px 12px}
+.item{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.item b{display:block}
+.item small{color:var(--mute)}
+.hapus{background:none;border:0;color:var(--mute);text-decoration:underline;padding:6px 0;font-size:13px;min-height:32px}
+.item .jumlah button{width:36px;height:36px}
+.data{display:grid;gap:10px;margin-top:16px}
+.data label{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--mute)}
+.bawah{padding:16px 20px 20px;background:var(--bg);border-radius:0 0 26px 26px;display:grid;gap:10px}
+.ringkas div{display:flex;justify-content:space-between;font-size:15px}
+.ringkas .total{font:800 20px var(--head);padding-top:8px;margin-top:4px;border-top:1px dashed var(--line)}
+.ringkas .info2{display:block;text-align:center;font-size:13.5px;color:var(--mute);padding-top:6px}
+.wa{min-height:54px;border:0;border-radius:999px;background:var(--wa);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.kosong2{text-align:center;color:var(--mute);padding:48px 0}
+.kosong2 b{display:block;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:var(--main);color:var(--main-ink);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .35s;z-index:60;max-width:90%}
+.toast.tampil{transform:translate(-50%,0)}
+@media (max-width:820px){.pembuka{grid-template-columns:1fr;gap:28px;padding:32px 0}.detail{grid-template-columns:1fr}.info{padding:6px 20px 22px}}
+@media (max-width:640px){.wadah{padding:0 16px}.keranjang span{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.kartu h3{font-size:16px}.laci{top:auto;left:0;right:0;bottom:0;width:100%;height:92vh;border-radius:26px 26px 0 0;transform:translateY(105%)}.bawah{border-radius:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<header class="kepala">
-  <div class="wadah kepala-isi">
-    <a href="#" class="merek"><span class="merek-ikon">R</span><span><b id="namaToko" data-tema-nama>Rupa Lokal</b><small id="slogan"></small></span></a>
-    <div class="kepala-aksi">
-      <button class="ikon-btn" id="btnTema" aria-label="Ganti mode gelap/terang"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
-      <button class="keranjang-btn" id="btnKeranjang" aria-label="Buka keranjang"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11zM9 8a3 3 0 0 1 6 0"/></svg><span class="keranjang-teks">Keranjang</span><span class="hitung" id="hitungKeranjang" hidden>0</span></button>
-    </div>
+<header class="kepala"><div class="wadah">
+  <a href="#" class="merek"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 9h1.5a2.5 2.5 0 0 1 0 5H16"/></svg></span><b id="namaToko">Toko Aren Coffee</b></a>
+  <div class="aksi">
+    <button class="ikon" id="btnMode" aria-label="Ganti mode gelap atau terang"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+    <button class="keranjang" id="btnKeranjang" aria-label="Buka keranjang"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11zM9 8a3 3 0 0 1 6 0"/></svg><span>Keranjang</span><b id="hitung" hidden>0</b></button>
   </div>
-</header>
+</div></header>
 
 <main class="wadah">
   <section class="pembuka">
-    <div class="pembuka-teks">
-      <span class="pembuka-label"><i class="pembuka-titik"></i><span><span id="jumlahProduk">0</span> produk siap kirim</span></span>
-      <h1>Belanja santai,<br><em>pesan lewat WhatsApp.</em></h1>
-      <p>Pilih barang, masukkan keranjang, lalu kirim pesanan rapi ke admin. Tanpa daftar akun.</p>
-      <ol class="langkah" aria-label="Cara pesan"><li><b>1</b>Pilih barang</li><li><b>2</b>Isi alamat</li><li><b>3</b>Kirim ke WA</li></ol>
+    <div>
+      <h1>Kopi sangrai kecil, langsung ke cangkirmu.</h1>
+      <p id="slogan">Pilih sangrai dan gilingan, lalu kirim pesanan ke admin lewat WhatsApp. Tanpa daftar akun.</p>
     </div>
-    <div class="sorotan" id="sorotan"></div>
+    <div class="pilih">
+      <h2>Mau sangrai yang mana?</h2>
+      <div class="spektrum" id="spektrum">
+        <button data-s="terang" aria-pressed="false">Terang<small>Segar, asam buah</small></button>
+        <button data-s="sedang" aria-pressed="false">Sedang<small>Seimbang, manis</small></button>
+        <button data-s="gelap" aria-pressed="false">Gelap<small>Pekat, pahit tebal</small></button>
+      </div>
+    </div>
   </section>
 
-  <div class="judul-daftar"><h2>Semua produk</h2><span class="redup" id="jumlahHasil"></span></div>
-  <div class="saring">
-    <label class="cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="cari" placeholder="Cari produk…" aria-label="Cari produk"></label>
-    <select id="urut" aria-label="Urutkan">
-      <option value="">Urutan default</option>
-      <option value="murah">Harga terendah</option>
-      <option value="mahal">Harga tertinggi</option>
-      <option value="nama">Nama A–Z</option>
-    </select>
+  <div class="alat">
+    <input type="search" id="cari" placeholder="Cari kopi atau perlengkapan" aria-label="Cari produk">
+    <select id="urut" aria-label="Urutkan"><option value="">Urutan awal</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="nama">Nama A sampai Z</option></select>
   </div>
-  <div class="kategori" id="kategori"></div>
+  <div class="kat" id="kat"></div>
+  <p class="sub" id="jumlahHasil" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
 </main>
 
-<footer class="kaki wadah">
-  <p>© <span id="tahun"></span> <span id="namaTokoKaki" data-tema-nama>Rupa Lokal</span> · Pesanan diproses lewat WhatsApp.</p>
-</footer>
+<footer class="kaki wadah"><p>&copy; <span id="tahun"></span> <span id="namaKaki">Toko Aren Coffee</span>. Pesanan diproses lewat WhatsApp.</p></footer>
 
-<!-- Detail produk -->
 <dialog id="detail" class="modal"><div id="detailIsi"></div></dialog>
 
-<!-- Keranjang -->
 <div class="tirai" id="tirai" hidden></div>
-<aside class="laci" id="laci" aria-label="Keranjang" aria-hidden="true">
-  <header class="laci-kepala"><div><h2>Keranjang</h2><span class="redup" id="laciJumlah"></span></div><button class="ikon-btn" id="tutupLaci" aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
-  <div class="laci-isi" id="laciIsi"></div>
-  <form class="laci-kaki" id="formPesan">
-    <div class="ringkas" id="ringkas"></div>
-    <details id="dataPembeli">
-      <summary>Data pengiriman</summary>
-      <label>Nama<input name="nama" required autocomplete="name"></label>
-      <label>Kota / pengiriman<select name="kota" id="pilihKota"></select></label>
-      <label>Alamat lengkap<textarea name="alamat" rows="2" autocomplete="street-address"></textarea></label>
-      <label>Catatan (opsional)<input name="catatan"></label>
-    </details>
-    <button class="tombol-wa" id="btnWa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>Pesan via WhatsApp</button>
+<aside class="laci" id="laci" aria-label="Keranjang">
+  <form class="form" id="formPesan">
+    <div class="laci-kepala"><h2>Keranjang</h2><button type="button" class="ikon" id="tutupLaci" aria-label="Tutup keranjang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="laci-isi">
+      <div id="isiKeranjang"></div>
+      <div class="data">
+        <label>Nama<input name="nama" required autocomplete="name"></label>
+        <label>Pengiriman<select name="kota" id="kota" required></select></label>
+        <label>Alamat lengkap<textarea name="alamat" rows="2" autocomplete="street-address"></textarea></label>
+        <label>Catatan, misalnya tingkat gilingan (boleh kosong)<input name="catatan"></label>
+      </div>
+    </div>
+    <div class="bawah">
+      <div class="ringkas" id="ringkas"></div>
+      <button class="wa" id="btnWa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>Pesan lewat WhatsApp</button>
+    </div>
   </form>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="produk.js"></script>
-<script src="app.js"></script>
-  <p class="kredit-maliki" style="margin:24px auto 112px;padding:0 16px;text-align:center;font:12px/1.5 system-ui,sans-serif;opacity:.7">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener" style="color:inherit">@malikisaputra</a></p>
+<script>
+/* ============ PENGATURAN: ubah bagian ini saja ============ */
+var TOKO = {
+  nama: 'Toko Aren Coffee',
+  wa: '6281297722245',              // format 62..., tanpa + dan spasi
+  gratisOngkirMin: 300000,          // 0 = tanpa gratis ongkir
+  ongkir: [
+    { kota: 'Ambil di toko', biaya: 0 },
+    { kota: 'Bekasi', biaya: 20000 },
+    { kota: 'Jabodetabek', biaya: 25000 },
+    { kota: 'Luar kota (cek ongkir lewat chat)', biaya: 0, tanya: true }
+  ]
+};
+/* sangrai: 1 (terang) sampai 5 (gelap). warna: warna kemasan. foto: URL gambar (opsional). stok 0 = habis. */
+var UKURAN = { nama: 'Ukuran', opsi: ['250 g', '500 g', '1 kg'], tambah: { '500 g': 80000, '1 kg': 235000 } };
+var GILING = { nama: 'Gilingan', opsi: ['Biji utuh', 'Tubruk', 'V60 / Drip', 'Espresso'] };
+var PRODUK = [
+  { id: 'gayo', nama: 'Arabika Gayo Aceh', kategori: 'Biji kopi', harga: 85000, label: 'Terlaris', stok: 40, sangrai: 2, warna: '#1f3a30',
+    deskripsi: 'Aroma buah dan bunga, asam lembut, body ringan. Cocok untuk V60 dan seduh manual.', varian: [UKURAN, GILING] },
+  { id: 'toraja', nama: 'Arabika Toraja Sapan', kategori: 'Biji kopi', harga: 90000, stok: 25, sangrai: 3, warna: '#7a2f2a',
+    deskripsi: 'Manis cokelat dan rempah, body sedang. Enak diminum hitam maupun dengan susu.', varian: [UKURAN, GILING] },
+  { id: 'robusta', nama: 'Robusta Lampung', kategori: 'Biji kopi', harga: 55000, hargaCoret: 65000, stok: 60, sangrai: 5, warna: '#2b2a28',
+    deskripsi: 'Pahit tegas dan crema tebal. Pilihan utama untuk tubruk dan kopi susu.', varian: [UKURAN, GILING] },
+  { id: 'kopi-susu', nama: 'Kopi Susu Gula Aren 1 liter', kategori: 'Siap minum', harga: 95000, label: 'Baru', stok: 15, bentuk: 'botol', warna: '#8a5a34',
+    deskripsi: 'Espresso, susu segar, dan gula aren asli. Simpan di kulkas, habiskan dalam 3 hari.', varian: [] },
+  { id: 'drip-bag', nama: 'Drip Bag isi 10', kategori: 'Siap minum', harga: 55000, stok: 50, bentuk: 'kotak', sangrai: 3, warna: '#3d5a4b',
+    deskripsi: 'Seduh langsung di cangkir, cukup air panas. Praktis untuk kantor dan bepergian.',
+    varian: [{ nama: 'Rasa', opsi: ['Gayo (terang)', 'Toraja (sedang)', 'Robusta (gelap)'] }] },
+  { id: 'gula-aren', nama: 'Gula Aren Cair 250 ml', kategori: 'Pelengkap', harga: 28000, stok: 35, bentuk: 'botol', warna: '#a6672d',
+    deskripsi: 'Gula aren cair untuk kopi susu dan es kopi. Manisnya legit, tanpa pemanis tambahan.', varian: [] },
+  { id: 'dripper', nama: 'Dripper Keramik V60', kategori: 'Perlengkapan', harga: 120000, stok: 0, bentuk: 'kotak', warna: '#b3262e',
+    deskripsi: 'Dripper keramik ukuran 02, muat 1 sampai 4 cangkir. Stok sedang kosong, tanya admin untuk pre-order.', varian: [] }
+];
+/* ============ akhir pengaturan ============ */
+
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function rp(n) { return 'Rp' + Math.round(n || 0).toLocaleString('id-ID'); }
+  var simpanan = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var tt; function toast(m) { var t = $('#toast'); t.textContent = m; t.classList.add('tampil'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('tampil'); }, 2200); }
+
+  var keranjang = simpanan.get('kopi-keranjang', []);
+  if (!Array.isArray(keranjang)) keranjang = [];
+  var katAktif = 'Semua', sgAktif = '';
+
+  function cari(id) { return PRODUK.filter(function (p) { return p.id === id; })[0]; }
+  function hargaVarian(p, pil) {
+    var h = p.harga;
+    (p.varian || []).forEach(function (v) { var o = pil && pil[v.nama]; if (o && v.tambah && v.tambah[o]) h += v.tambah[o]; });
+    return h;
+  }
+  function skala(n) {
+    var h = ''; for (var i = 1; i <= 5; i++) h += '<i' + (i <= n ? ' class="on"' : '') + '></i>';
+    return '<span class="skala" role="img" aria-label="Tingkat sangrai ' + n + ' dari 5">' + h + '</span>';
+  }
+  function gambar(p) {
+    if (p.foto) return '<img src="' + esc(p.foto) + '" alt="' + esc(p.nama) + '">';
+    var w = p.warna || '#1f3a30', a = '#f1ece1', s;
+    if (p.bentuk === 'botol') s = '<rect x="58" y="22" width="44" height="18" rx="5" fill="' + a + '"/><path d="M52 44h56l6 14v92a12 12 0 0 1-12 12H58a12 12 0 0 1-12-12V58z" fill="' + w + '"/><rect x="46" y="88" width="68" height="44" fill="' + a + '" opacity=".92"/>';
+    else if (p.bentuk === 'kotak') s = '<rect x="34" y="40" width="92" height="116" rx="8" fill="' + w + '"/><rect x="34" y="40" width="92" height="22" fill="#000" opacity=".18"/><circle cx="80" cy="106" r="22" fill="none" stroke="' + a + '" stroke-width="4"/><path d="M69 106h22" stroke="' + a + '" stroke-width="4"/>';
+    else s = '<path d="M44 34h72l8 122a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="' + w + '"/><path d="M44 34h72v16H44z" fill="#000" opacity=".2"/><rect x="50" y="76" width="60" height="52" rx="6" fill="' + a + '"/><path d="M80 86c-9 9-9 24 0 33 9-9 9-24 0-33z" fill="' + w + '"/>';
+    return '<svg viewBox="0 0 160 180" role="img" aria-label="' + esc(p.nama) + '"><ellipse cx="80" cy="172" rx="46" ry="6" fill="#000" opacity=".14"/>' + s + '</svg>';
+  }
+  function cocokSangrai(p) {
+    if (!sgAktif) return true;
+    if (!p.sangrai) return false;
+    return sgAktif === 'terang' ? p.sangrai <= 2 : sgAktif === 'sedang' ? p.sangrai === 3 : p.sangrai >= 4;
+  }
+
+  function renderKategori() {
+    var kats = ['Semua'];
+    PRODUK.forEach(function (p) { if (kats.indexOf(p.kategori) < 0) kats.push(p.kategori); });
+    $('#kat').innerHTML = kats.map(function (k) { return '<button data-k="' + esc(k) + '" aria-pressed="' + (k === katAktif) + '">' + esc(k) + '</button>'; }).join('');
+  }
+  function renderGrid() {
+    var q = $('#cari').value.trim().toLowerCase(), u = $('#urut').value;
+    var list = PRODUK.filter(function (p) { return (katAktif === 'Semua' || p.kategori === katAktif) && cocokSangrai(p) && (p.nama + ' ' + p.deskripsi + ' ' + p.kategori).toLowerCase().indexOf(q) > -1; });
+    if (u === 'murah') list.sort(function (a, b) { return a.harga - b.harga; });
+    if (u === 'mahal') list.sort(function (a, b) { return b.harga - a.harga; });
+    if (u === 'nama') list.sort(function (a, b) { return a.nama.localeCompare(b.nama, 'id'); });
+    $('#jumlahHasil').textContent = list.length + ' produk' + (sgAktif ? ', sangrai ' + sgAktif : '');
+    $('#grid').innerHTML = list.length ? list.map(function (p) {
+      var habis = p.stok === 0;
+      return '<button class="kartu" data-id="' + esc(p.id) + '"><span class="foto">' + gambar(p) +
+        (habis ? '<span class="label habis">Stok habis</span>' : p.label ? '<span class="label">' + esc(p.label) + '</span>' : '') + '</span>' +
+        '<span><span class="sub">' + esc(p.kategori) + (p.sangrai ? ' &nbsp;' + skala(p.sangrai) : '') + '</span><h3>' + esc(p.nama) + '</h3>' +
+        '<span class="harga">' + (p.varian.length && p.varian[0].tambah ? 'Mulai ' : '') + rp(p.harga) + (p.hargaCoret ? '<s>' + rp(p.hargaCoret) + '</s>' : '') + '</span></span></button>';
+    }).join('') : '<div class="kosong"><b>Produk tidak ditemukan</b>Coba kata lain, atau pilih Semua.</div>';
+  }
+
+  function bukaDetail(p) {
+    var pil = {}, qty = 1, d = $('#detail');
+    (p.varian || []).forEach(function (v) { pil[v.nama] = v.opsi[0]; });
+    function render() {
+      var habis = p.stok === 0;
+      $('#detailIsi').innerHTML = '<div class="detail"><button class="ikon tutup" id="tutupDetail" aria-label="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        '<div class="foto">' + gambar(p) + '</div><div class="info"><span class="sub">' + esc(p.kategori) + (p.sangrai ? ' &nbsp;' + skala(p.sangrai) : '') + '</span><h2>' + esc(p.nama) + '</h2>' +
+        '<span class="harga" style="font-size:22px">' + rp(hargaVarian(p, pil)) + (p.hargaCoret ? '<s>' + rp(p.hargaCoret) + '</s>' : '') + '</span><p>' + esc(p.deskripsi) + '</p>' +
+        p.varian.map(function (v) {
+          return '<div class="varian"><b>' + esc(v.nama) + '</b><div class="opsi">' + v.opsi.map(function (o) {
+            return '<button data-v="' + esc(v.nama) + '" data-o="' + esc(o) + '" aria-pressed="' + (pil[v.nama] === o) + '">' + esc(o) + '</button>';
+          }).join('') + '</div></div>';
+        }).join('') +
+        '<div class="beli"><div class="jumlah"><button data-q="-1" aria-label="Kurangi">&minus;</button><span>' + qty + '</span><button data-q="1" aria-label="Tambah">+</button></div>' +
+        '<button class="tombol" id="btnTambah"' + (habis ? ' disabled' : '') + '>' + (habis ? 'Stok habis' : 'Tambah ' + rp(hargaVarian(p, pil) * qty)) + '</button></div></div></div>';
+    }
+    render();
+    if (!d.open) d.showModal();
+    $('#detailIsi').onclick = function (e) {
+      var t = e.target.closest('button'); if (!t) return;
+      if (t.id === 'tutupDetail') return d.close();
+      if (t.dataset.v) { pil[t.dataset.v] = t.dataset.o; render(); }
+      else if (t.dataset.q) { qty = Math.max(1, Math.min(p.stok || 99, qty + (+t.dataset.q))); render(); }
+      else if (t.id === 'btnTambah') { tambah(p, pil, qty); d.close(); }
+    };
+  }
+  $('#detail').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+
+  function tambah(p, pil, qty) {
+    var kunci = p.id + '|' + JSON.stringify(pil);
+    var ada = keranjang.filter(function (i) { return i.kunci === kunci; })[0];
+    if (ada) ada.qty += qty;
+    else keranjang.push({ kunci: kunci, id: p.id, nama: p.nama, label: Object.keys(pil).map(function (k) { return pil[k]; }).join(', '), harga: hargaVarian(p, pil), qty: qty });
+    simpan(); toast(p.nama + ' masuk keranjang');
+  }
+  function simpan() { simpanan.set('kopi-keranjang', keranjang); renderKeranjang(); }
+  function kotaTerpilih() { var i = $('#kota').value; return i === '' ? null : TOKO.ongkir[+i]; }
+  function hitungTotal() {
+    var sub = keranjang.reduce(function (s, i) { return s + i.harga * i.qty; }, 0), k = kotaTerpilih();
+    var gratis = TOKO.gratisOngkirMin > 0 && sub >= TOKO.gratisOngkirMin;
+    return { sub: sub, gratis: gratis, ongkir: k && !gratis ? k.biaya : 0, tanya: !!(k && k.tanya && !gratis), total: sub + (k && !gratis ? k.biaya : 0) };
+  }
+  function renderKeranjang() {
+    var n = keranjang.reduce(function (s, i) { return s + i.qty; }, 0);
+    $('#hitung').hidden = !n; $('#hitung').textContent = n;
+    $('#isiKeranjang').innerHTML = keranjang.length ? keranjang.map(function (i, k) {
+      return '<div class="item"><div><b>' + esc(i.nama) + '</b><small>' + esc(i.label) + (i.label ? ', ' : '') + rp(i.harga) + '</small><br><button type="button" class="hapus" data-hapus="' + k + '">Hapus</button></div>' +
+        '<div class="jumlah"><button type="button" data-k="' + k + '" data-d="-1" aria-label="Kurangi">&minus;</button><span>' + i.qty + '</span><button type="button" data-k="' + k + '" data-d="1" aria-label="Tambah">+</button></div></div>';
+    }).join('') : '<div class="kosong2"><b>Keranjang masih kosong</b>Pilih kopi dulu, lalu kembali ke sini.</div>';
+    var t = hitungTotal(), sisa = TOKO.gratisOngkirMin - t.sub, k = kotaTerpilih();
+    $('#ringkas').innerHTML = '<div><span>Subtotal</span><span>' + rp(t.sub) + '</span></div>' +
+      '<div><span>Ongkir</span><span>' + (!k ? 'pilih pengiriman' : t.gratis ? 'GRATIS' : t.tanya ? 'dicek admin' : rp(t.ongkir)) + '</span></div>' +
+      '<div class="total"><span>Total</span><span>' + rp(t.total) + '</span></div>' +
+      (TOKO.gratisOngkirMin > 0 && sisa > 0 && keranjang.length ? '<span class="info2">Belanja ' + rp(sisa) + ' lagi untuk gratis ongkir.</span>' : '');
+    $('#btnWa').disabled = !keranjang.length;
+  }
+  function bukaLaci(buka) {
+    $('#laci').classList.toggle('buka', buka); $('#tirai').hidden = !buka;
+    if (buka) $('#tutupLaci').focus(); else $('#btnKeranjang').focus();
+  }
+  function buatPesan(pb, k) {
+    var t = hitungTotal(), b = ['Halo *' + TOKO.nama + '*, saya mau pesan:', ''];
+    keranjang.forEach(function (i, n) {
+      b.push((n + 1) + '. *' + i.nama + '*' + (i.label ? ' (' + i.label + ')' : ''));
+      b.push('   ' + i.qty + ' x ' + rp(i.harga) + ' = ' + rp(i.qty * i.harga));
+    });
+    b.push('', 'Subtotal: ' + rp(t.sub), 'Ongkir (' + k.kota + '): ' + (t.gratis ? 'GRATIS' : t.tanya ? 'mohon dicek' : rp(t.ongkir)));
+    b.push('*Total: ' + rp(t.total) + (t.tanya ? ' + ongkir' : '') + '*', '', 'Nama: ' + (pb.nama || '-'));
+    if (pb.alamat) b.push('Alamat: ' + pb.alamat);
+    if (pb.catatan) b.push('Catatan: ' + pb.catatan);
+    b.push('', 'Terima kasih!');
+    return b.join('\n');
+  }
+
+  /* event */
+  $('#spektrum').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    sgAktif = sgAktif === b.dataset.s ? '' : b.dataset.s;
+    Array.prototype.forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', String(x.dataset.s === sgAktif)); });
+    renderGrid();
+    if (sgAktif) $('#cari').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('#kat').onclick = function (e) { var b = e.target.closest('button'); if (b) { katAktif = b.dataset.k; renderKategori(); renderGrid(); } };
+  $('#cari').oninput = renderGrid; $('#urut').onchange = renderGrid;
+  $('#grid').onclick = function (e) { var k = e.target.closest('.kartu'); if (k) { var p = cari(k.dataset.id); if (p) bukaDetail(p); } };
+  $('#btnKeranjang').onclick = function () { bukaLaci(true); };
+  $('#tutupLaci').onclick = $('#tirai').onclick = function () { bukaLaci(false); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#laci').classList.contains('buka')) bukaLaci(false); });
+  $('#isiKeranjang').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.hapus) keranjang.splice(+b.dataset.hapus, 1);
+    else if (b.dataset.k) { var i = keranjang[+b.dataset.k]; i.qty += +b.dataset.d; if (i.qty < 1) keranjang.splice(+b.dataset.k, 1); }
+    simpan();
+  };
+  $('#kota').onchange = renderKeranjang;
+  $('#formPesan').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target;
+    if (!keranjang.length) return;
+    var k = kotaTerpilih(); if (!k) return toast('Pilih pengiriman dulu');
+    var pb = { nama: f.elements.nama.value.trim(), alamat: f.elements.alamat.value.trim(), catatan: f.elements.catatan.value.trim(), kota: f.elements.kota.value };
+    simpanan.set('kopi-pembeli', pb);
+    window.open('https://wa.me/' + String(TOKO.wa).replace(/\D/g, '') + '?text=' + encodeURIComponent(buatPesan(pb, k)), '_blank', 'noopener');
+  };
+  $('#btnMode').onclick = function () {
+    var g = document.documentElement.getAttribute('data-mode') !== 'gelap';
+    document.documentElement.setAttribute('data-mode', g ? 'gelap' : 'terang');
+    try { localStorage.setItem('kopi-mode', g ? 'gelap' : 'terang'); } catch (er) {}
+  };
+
+  /* mulai */
+  document.title = TOKO.nama + ' - Kopi Online';
+  $('#namaToko').textContent = TOKO.nama; $('#namaKaki').textContent = TOKO.nama;
+  $('#tahun').textContent = new Date().getFullYear();
+  $('#kota').innerHTML = '<option value="">Pilih pengiriman</option>' + TOKO.ongkir.map(function (o, i) { return '<option value="' + i + '">' + esc(o.kota) + (o.biaya ? ' (' + rp(o.biaya) + ')' : '') + '</option>'; }).join('');
+  var pb = simpanan.get('kopi-pembeli', {}), f = $('#formPesan');
+  ['nama', 'alamat', 'catatan', 'kota'].forEach(function (k) { if (pb && pb[k] != null && f.elements[k]) f.elements[k].value = pb[k]; });
+  renderKategori(); renderGrid(); renderKeranjang();
+})();
+</script>
 </body>
 </html>
