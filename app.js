@@ -1,5 +1,5 @@
-/* kredit-ms: Template oleh MS */
-/* Katalog Toko WA — MS. */
+/* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi MIT + wajib atribusi (lihat LICENSE). */
+/* Katalog Toko WA — Maliki Studio (malikisaputra.biz.id). Lisensi MIT. */
 (function (root) {
   'use strict';
 
